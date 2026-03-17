@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com" rel="stylesheet">
+  <script src="navigation.js"></script>
 </head>
 <body>
   <div class="Login">
-    <form action="Sign%20In.html" method="post">
+    <form id="signinForm" onsubmit="return handleSignIn(event)">
       <div class="container">
 
         <div class="header">
@@ -51,11 +52,24 @@
         </div>
 
         <div class = "text-button">
-          <p>New to STABLE? <a href="#">Create an account</a></p>
+          <p>New to STABLE? <a href="Sign%20Up.html" data-nav="signup">Create an account</a></p>
+        </div>
+
+        <div class="text-button" style="margin-top: 5px;">
+          <p><a href="LPnonLOG.html">← Back to Home</a></p>
         </div>
 
       </div>
     </form>
   </div>
+
+  <script>
+    function handleSignIn(event) {
+      event.preventDefault();
+      // Demo sign in - redirect to logged in landing page
+      window.location.href = 'LPLOG.html';
+      return false;
+    }
+  </script>
 </body>
 </html>

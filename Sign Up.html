@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com" rel="stylesheet">
+  <script src="navigation.js"></script>
 </head>
 <body>
   <div class="Login">
-    <form action="Sign%20Up.html" method="post">
+    <form id="signupForm" onsubmit="return handleSignUp(event)">
       <div class="container">
 
         <div class="header">
@@ -20,19 +21,19 @@
         </div>
 
         <div class = "input-text">
-          <label for="first name">FIRST NAME</label>
+          <label for="firstname">FIRST NAME</label>
         </div>
 
         <div class = "input-field">
-          <input type="text" id="first name" name="First Name" required>
+          <input type="text" id="firstname" name="firstname" required>
         </div>
 
         <div class = "input-text">
-          <label for="last name">LAST NAME</label>
+          <label for="lastname">LAST NAME</label>
         </div>
 
         <div class = "input-field">
-          <input type="text" id="last name" name="Last Name" required>
+          <input type="text" id="lastname" name="lastname" required>
         </div>
 
         <div class = "input-text">
@@ -40,7 +41,7 @@
         </div>
 
         <div class = "input-field">
-          <input type="email" id="email" name="Email" required>
+          <input type="email" id="email" name="email" required>
         </div>
 
         <div class = "input-text">
@@ -61,11 +62,25 @@
         </div>
 
         <div class = "text-button">
-          <p>Already have an account? <a href="#">Sign in</a></p>
+          <p>Already have an account? <a href="Sign%20In.html" data-nav="signin">Sign in</a></p>
+        </div>
+
+        <div class="text-button" style="margin-top: 5px;">
+          <p><a href="LPnonLOG.html">← Back to Home</a></p>
         </div>
 
       </div>
     </form>
   </div>
+
+  <script>
+    function handleSignUp(event) {
+      event.preventDefault();
+      // Demo sign up - redirect to sign in page
+      alert('Account created successfully! Please sign in.');
+      window.location.href = 'Sign%20In.html';
+      return false;
+    }
+  </script>
 </body>
 </html>

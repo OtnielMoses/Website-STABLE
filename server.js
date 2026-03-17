@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const express = require('express');
 const path = require('path');
 const app = express();
@@ -13,57 +12,110 @@ app.use(express.static(path.join(__dirname)));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+// Middleware untuk session (simulasi login)
+const session = require('express-session');
+app.use(session({
+  secret: 'stable-secret-key',
+  resave: false,
+  saveUninitialized: true,
+  cookie: { secure: false } // Set ke true jika menggunakan HTTPS
+}));
+
+/**
+ * Route untuk halaman landing (non-login)
+ */
+app.get('/', (req, res) => {
+  // Jika sudah login, redirect ke LPLOG
+  if (req.session.user) {
+    res.redirect('/dashboard');
+  } else {
+    res.sendFile(path.join(__dirname, 'LPnonLOG.html'));
+  }
+});
+
+/**
+ * Route untuk halaman landing (login)
+ */
+app.get('/dashboard', (req, res) => {
+  // Cek apakah user sudah login
+  if (req.session.user) {
+    res.sendFile(path.join(__dirname, 'LPLOG.html'));
+  } else {
+    res.redirect('/signin');
+  }
+});
+
 /**
  * Route untuk Sign In page
  */
 app.get('/signin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign In.html'));
+  // Jika sudah login, redirect ke dashboard
+  if (req.session.user) {
+    res.redirect('/dashboard');
+  } else {
+    res.sendFile(path.join(__dirname, 'Sign In.html'));
+  }
 });
 
 app.get('/sign-in', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign In.html'));
+  res.redirect('/signin');
 });
 
 /**
  * Route untuk Sign Up page
  */
 app.get('/signup', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign Up.html'));
+  // Jika sudah login, redirect ke dashboard
+  if (req.session.user) {
+    res.redirect('/dashboard');
+  } else {
+    res.sendFile(path.join(__dirname, 'Sign Up.html'));
+  }
 });
 
 app.get('/sign-up', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign Up.html'));
-});
-
-/**
- * Default route - redirect ke Sign In
- */
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign In.html'));
+  res.redirect('/signup');
 });
 
 /**
  * Endpoint untuk form submission Sign In
  */
 app.post('/api/signin', (req, res) => {
-  const { email, password, remember } = req.body;
+  const { username, password, remember } = req.body;
   
   // Validasi input
-  if (!email || !password) {
+  if (!username || !password) {
     return res.status(400).json({ 
       success: false, 
-      message: 'Email dan Password harus diisi' 
+      message: 'Email/Username dan Password harus diisi' 
     });
   }
 
-  // TODO: Tambahkan logika authentication di sini
-  console.log('Sign In attempt:', { email, remember });
+  // TODO: Tambahkan logika authentication yang sebenarnya di sini
+  // Untuk demo, kita terima semua login dengan validasi sederhana
+  console.log('Sign In attempt:', { username, remember });
   
-  res.json({ 
-    success: true, 
-    message: 'Sign in berhasil (endpoint demo)',
-    data: { email, remember }
-  });
+  // Simulasi login berhasil
+  // Dalam implementasi nyata, ini harus memverifikasi kredensial dari database
+  if (password.length >= 3) { // Syarat sederhana untuk demo
+    // Set session user
+    req.session.user = {
+      username: username,
+      loginTime: new Date().toISOString()
+    };
+    
+    res.json({ 
+      success: true, 
+      message: 'Sign in berhasil',
+      redirect: '/dashboard',
+      data: { username, remember }
+    });
+  } else {
+    res.status(401).json({
+      success: false,
+      message: 'Username atau password salah'
+    });
+  }
 });
 
 /**
@@ -80,24 +132,100 @@ app.post('/api/signup', (req, res) => {
     });
   }
 
-  // TODO: Tambahkan logika registrasi di sini
+  // Validasi email sederhana
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Format email tidak valid'
+    });
+  }
+
+  // Validasi password minimal 6 karakter
+  if (password.length < 6) {
+    return res.status(400).json({
+      success: false,
+      message: 'Password minimal 6 karakter'
+    });
+  }
+
+  // TODO: Tambahkan logika registrasi yang sebenarnya di sini
+  // Simpan user ke database, hash password, dll.
   console.log('Sign Up attempt:', { firstname, lastname, email });
   
   res.json({ 
     success: true, 
-    message: 'Sign up berhasil (endpoint demo)',
+    message: 'Akun berhasil dibuat! Silakan sign in.',
+    redirect: '/signin',
     data: { firstname, lastname, email }
   });
 });
 
 /**
- * 404 handler
+ * Endpoint untuk logout
  */
-app.use((req, res) => {
+app.post('/api/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({
+        success: false,
+        message: 'Gagal logout'
+      });
+    }
+    
+    res.json({
+      success: true,
+      message: 'Logout berhasil',
+      redirect: '/'
+    });
+  });
+});
+
+app.get('/api/logout', (req, res) => {
+  req.session.destroy((err) => {
+    res.redirect('/');
+  });
+});
+
+/**
+ * Endpoint untuk cek status login
+ */
+app.get('/api/status', (req, res) => {
+  if (req.session.user) {
+    res.json({
+      loggedIn: true,
+      user: req.session.user
+    });
+  } else {
+    res.json({
+      loggedIn: false
+    });
+  }
+});
+
+/**
+ * 404 handler untuk API
+ */
+app.use('/api/*', (req, res) => {
   res.status(404).json({ 
     success: false, 
-    message: 'Halaman tidak ditemukan' 
+    message: 'API endpoint tidak ditemukan' 
   });
+});
+
+/**
+ * 404 handler untuk halaman
+ */
+app.use((req, res) => {
+  // Cek apakah request menginginkan JSON
+  if (req.accepts('html')) {
+    res.status(404).sendFile(path.join(__dirname, 'LPnonLOG.html'));
+  } else {
+    res.status(404).json({ 
+      success: false, 
+      message: 'Halaman tidak ditemukan' 
+    });
+  }
 });
 
 /**
@@ -116,152 +244,24 @@ app.use((err, req, res, next) => {
  */
 app.listen(PORT, () => {
   console.log(`
-╔════════════════════════════════════════╗
-║   STABLE Authentication Server         ║
-║   Running on http://localhost:${PORT}          ║
-║                                        ║
-║   Routes:                              ║
-║   GET  /               → Sign In        ║
-║   GET  /signin         → Sign In        ║
-║   GET  /signup         → Sign Up        ║
-║   POST /api/signin     → Auth Sign In   ║
-║   POST /api/signup     → Auth Sign Up   ║
-╚════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════╗
+║   STABLE Authentication Server                           ║
+║   Running on http://localhost:${PORT}                              ║
+║                                                          ║
+║   Routes:                                                ║
+║   GET  /                 → Landing Page (non-login)     ║
+║   GET  /dashboard        → Landing Page (login)         ║
+║   GET  /signin           → Sign In Page                 ║
+║   GET  /signup           → Sign Up Page                 ║
+║   POST /api/signin       → Auth Sign In                 ║
+║   POST /api/signup       → Auth Sign Up                 ║
+║   POST /api/logout       → Logout                       ║
+║   GET  /api/status       → Check Login Status           ║
+║                                                          ║
+║   Flow:                                                  ║
+║   LPnonLOG → Sign Up → Sign In → LPLOG                   ║
+╚══════════════════════════════════════════════════════════╝
   `);
 });
 
 module.exports = app;
-=======
-const express = require('express');
-const path = require('path');
-const app = express();
-
-// Konfigurasi port
-const PORT = process.env.PORT || 3000;
-
-// Middleware untuk serve static files
-app.use(express.static(path.join(__dirname)));
-
-// Middleware untuk parsing form data
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-
-/**
- * Route untuk Sign In page
- */
-app.get('/signin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign In.html'));
-});
-
-app.get('/sign-in', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign In.html'));
-});
-
-/**
- * Route untuk Sign Up page
- */
-app.get('/signup', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign Up.html'));
-});
-
-app.get('/sign-up', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign Up.html'));
-});
-
-/**
- * Default route - redirect ke Sign In
- */
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'Sign In.html'));
-});
-
-/**
- * Endpoint untuk form submission Sign In
- */
-app.post('/api/signin', (req, res) => {
-  const { email, password, remember } = req.body;
-  
-  // Validasi input
-  if (!email || !password) {
-    return res.status(400).json({ 
-      success: false, 
-      message: 'Email dan Password harus diisi' 
-    });
-  }
-
-  // TODO: Tambahkan logika authentication di sini
-  console.log('Sign In attempt:', { email, remember });
-  
-  res.json({ 
-    success: true, 
-    message: 'Sign in berhasil (endpoint demo)',
-    data: { email, remember }
-  });
-});
-
-/**
- * Endpoint untuk form submission Sign Up
- */
-app.post('/api/signup', (req, res) => {
-  const { firstname, lastname, email, password } = req.body;
-  
-  // Validasi input
-  if (!firstname || !lastname || !email || !password) {
-    return res.status(400).json({ 
-      success: false, 
-      message: 'Semua field harus diisi' 
-    });
-  }
-
-  // TODO: Tambahkan logika registrasi di sini
-  console.log('Sign Up attempt:', { firstname, lastname, email });
-  
-  res.json({ 
-    success: true, 
-    message: 'Sign up berhasil (endpoint demo)',
-    data: { firstname, lastname, email }
-  });
-});
-
-/**
- * 404 handler
- */
-app.use((req, res) => {
-  res.status(404).json({ 
-    success: false, 
-    message: 'Halaman tidak ditemukan' 
-  });
-});
-
-/**
- * Error handler
- */
-app.use((err, req, res, next) => {
-  console.error('Error:', err);
-  res.status(500).json({ 
-    success: false, 
-    message: 'Terjadi kesalahan pada server' 
-  });
-});
-
-/**
- * Jalankan server
- */
-app.listen(PORT, () => {
-  console.log(`
-╔════════════════════════════════════════╗
-║   STABLE Authentication Server         ║
-║   Running on http://localhost:${PORT}          ║
-║                                        ║
-║   Routes:                              ║
-║   GET  /               → Sign In        ║
-║   GET  /signin         → Sign In        ║
-║   GET  /signup         → Sign Up        ║
-║   POST /api/signin     → Auth Sign In   ║
-║   POST /api/signup     → Auth Sign Up   ║
-╚════════════════════════════════════════╝
-  `);
-});
-
-module.exports = app;
->>>>>>> ce52371b09e2f5dde4ff78b2ffee32b7e6e3ea40
