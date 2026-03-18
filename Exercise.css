@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.Exercise {
+    min-height: 100vh;
+    background: url(asset/BGSignUP.png);
+    background-position: center;
+    background-size: cover;
+    padding-top: 25px;
+    margin-bottom: -2px;
+}
+
+/*-----------------NAVBAR-------------*/
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    padding-right: 50px;
+    padding-left: 20px;
+    margin-left: 50px;
+    background-color: #242a2e80;
+    margin-right: 50px;
+    border-radius: 30px;
+    border :1px solid #bbbbbb
+}
+
+.navbar img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+
+.navbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: #ffff;
+    font-size: 16px;
+    font-weight: 750;
+    margin-right: auto;
+}
+
+.navbar a {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    color: #ffff;
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: 40px;
+}
+
+/*------------------TIMER-------------*/
+
+.timer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top:100px;
+}
+
+.timer-card {
+    background: #070b0c;
+    border: 2px solid #7e7e7e;
+    border-radius: 20px;
+    text-align: center;
+    width: 580px;
+    height: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-label {
+    font-family: 'Lexend Giga', sans-serif;
+    font-size: 20px;
+    font-weight: 730;
+    letter-spacing: 5px;
+    color: #ffffff;
+    margin-top: 60px;
+}
+
+.timer-display {
+    font-family: 'Lexend Giga', sans-serif;
+    font-weight: 700;
+    font-size: 130px;
+    color: #e0e0e0;
+    line-height: 1;
+    margin-top: 60px;
+    margin-bottom: 50px;
+    display: flex;
+}
+
+.colon {
+    margin: 0 4px;
+}
+
+.timer-btn {
+    background: #e0e0e0;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'Lexend Giga', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #0d0d0d;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.timer-btn:hover {
+    background: #ffffff;
+}
+
+.btn-icon {
+    font-size: 16px;
+}

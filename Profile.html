@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STABLE</title>
+    <link rel="stylesheet" href="Profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <div class="profile_page">
+        <div class = "navbar">
+            <img src = "asset/image 5.png">
+            <h1>STABLE</h1>
+            <a href="LPLOG.html">Home</a>
+            <a href="Exercise.html">Exercise</a>
+            <a href="#">Leaderboard</a>
+            <a href="Profile.html">Profile</a>
+            <a href="LPnonLOG.html" style="color: #ff6b6b;">Logout</a>
+        </div>
+
+        <div class="profile_section">
+            <div class="profile_left">
+                <div class="profile-pic-wrapper">
+                    <img id="profileImg" src="" alt="Profile" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIyMiIgZmlsbD0iIzU1NjY3NyIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9Ijk1IiByeD0iMzUiIHJ5PSIyNSIgZmlsbD0iIzU1NjY3NyIvPjwvc3ZnPg=='">
+                    <input type="file" id="uploadPhoto" accept="image/*" hidden>
+                    <label for="uploadPhoto" class="upload-btn" title="Ganti foto profil">📷</label>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-name-row">
+                    <h2 id="displayName">Hey, WINorWIN</h2>
+                    <button class="edit-name-btn" onclick="openNameModal()" title="Edit nama"><img src="asset/pensil.png"></button>
+                </div>
+                <div class="profile-stats">
+                    <span class="streak">🔥 <span id="streakCount">0</span></span>
+                    <span class="rank" id="rankDisplay">Global #-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="training">
+            <div class="workout-grid">
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">MONDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('monday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-monday">Push Day Core</h3>
+                    <div class="exercise-list" id="list-monday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">TUESDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('tuesday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-tuesday">Pull & Back</h3>
+                    <div class="exercise-list" id="list-tuesday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">WEDNESDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('wednesday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-wednesday">Active Recovery</h3>
+                    <div class="exercise-list" id="list-wednesday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">THURSDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('thursday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-thursday">Leg Day</h3>
+                    <div class="exercise-list" id="list-thursday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">FRIDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('friday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-friday">Shoulders & Arm</h3>
+                    <div class="exercise-list" id="list-friday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">SATURDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('saturday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-saturday">HIIT Cardio</h3>
+                    <div class="exercise-list" id="list-saturday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-card">
+                    <div class="card-header">
+                        <span class="day-label">SUNDAY</span>
+                        <button class="edit-workout-btn" onclick="openWorkoutModal('sunday')"><img src="asset/pensil.png"></button>
+                    </div>
+                    <h3 class="workout-title" id="title-sunday">Rest</h3>
+                    <div class="exercise-list" id="list-sunday">
+                        <div class="exercise-item">
+                            <span>Bench Press</span>
+                            <span class="exercise-sets">4x10</span>
+                        </div>
+                        <div class="exercise-item">
+                            <span>Triceps Dips</span>
+                            <span class="exercise-sets">3x12</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="ProfileJS.js"></script>
+</body>
+</html>

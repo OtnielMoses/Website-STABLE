@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.profile_page {
+    min-height: 100vh;
+    background-image:linear-gradient(to top,#061521 0%,#04111b 55%, transparent 100%),url(asset/BGProf.png);
+    background-position: center;
+    background-size: cover;
+    padding-top: 25px;
+    margin-bottom: -2px;
+}
+
+/*---------------- Navbar----------------*/
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    padding-right: 50px;
+    padding-left: 20px;
+    margin-left: 50px;
+    background-color: #242a2e80;
+    margin-right: 50px;
+    border-radius: 30px;
+    border :1px solid #bbbbbb
+}
+
+.navbar img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+
+.navbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: #ffff;
+    font-size: 16px;
+    font-weight: 750;
+    margin-right: auto;
+}
+
+.navbar a {
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    color: #ffff;
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: 40px;
+}
+
+/*---------------- Profile----------------*/
+
+.profile_section {
+    display: flex;
+    flex-direction: row;     
+    margin-top: 30px;  
+}
+
+.profile-pic-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    margin-top: 30px;
+    margin-left: 50px;  
+}
+
+.profile-pic-wrapper img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #2a3545;
+    border: 3px solid #3a4a5a;
+}
+
+.upload-btn {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: #ffc0c0;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    border: 2px solid #0a0f1a;
+}
+
+.profile-info {
+    flex: 1;
+    margin-top: 45px;
+    margin-left: 20px;
+}
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.profile-name-row h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 70px;
+    font-weight: 750;
+    color: #ffffff;
+    letter-spacing: 3px;
+}
+
+.profile-name-row img{
+    margin-left: 30px;
+    width: 30px;
+}
+
+.edit-name-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    padding: 4px;
+}
+
+.profile-stats {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.streak {
+    background: #475868 75%;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #ffff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.rank {
+    font-family: 'Montserrat', sans-serif;
+    color: #f0a500;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.profile-badge img {
+    width: 90px;
+    height: auto;
+}
+
+/*----------------TRAINING--------------*/
+
+.training{
+    margin-top: 40px;
+    padding: 30px 100px 100px;
+}
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.workout-card {
+    background: #17232d;
+    border: 1px solid #ffff;
+    border-radius: 30px;
+    padding: 20px;
+    min-height: 150px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header img{
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.day-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: #cdcfd1;
+    letter-spacing: 1.5px;
+}
+
+.edit-workout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.5;
+    transition: opacity 0.2s, background 0.2s;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.workout-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    font-weight: 720;
+    color: #cdcfd1;
+    margin-bottom: 12px;
+}
+
+.exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 10px;
+}
+
+.exercise-item {
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #868686;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cdcfd1;
+}
+
+.exercise-sets {
+    font-family: 'Montserrat', sans-serif;
+    background: #1e3a5a;
+    color: #aaccee;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.empty-text {
+    color: #4a6a7a;
+    font-size: 12px;
+    font-style: italic;
+}
